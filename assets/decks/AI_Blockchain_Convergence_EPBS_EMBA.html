@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI × Blockchain Convergence — EMBA, École des Ponts Business School</title>
+<meta name="description" content="Guest lecture deck by Dr. Zishan A. Mohammad for the EMBA at École des Ponts Business School: why, what, how and future of the AI and blockchain convergence, with examples from Entrepreneurship in the Age of AI and Web3.">
+<meta name="author" content="Dr. Zishan A. Mohammad">
+<link rel="canonical" href="https://theaiandweb3book.com/assets/decks/AI_Blockchain_Convergence_EPBS_EMBA.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+section {
+  --navy: #1C2335;
+  --navy2: #273049;
+  --cloud: #F0EEE9;
+  --paper: #FAF8F4;
+  --ink: #1C2335;
+  --muted: #4A5268;
+  --muted-d: #C9CEDB;
+  --gold: #E8C547;
+  --violet: #6E5585;
+  --fusion: #435070;
+  --coral-d: #B84A4A;
+  --coral: #FF6B6B;
+  padding: 128px 128px 160px;
+  background: #F0EEE9;
+  color: #1C2335;
+  font-family: 'Open Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: #1C2335; color: #F0EEE9; }
+section.accent { background: #E8C547; color: #1C2335; }
+section.cover-s { padding: 128px; }
+
+.eyebrow { font-family: 'Montserrat', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6E5585; margin: 0 0 24px; }
+.dark .eyebrow { color: #E8C547; }
+.accent .eyebrow { color: #1C2335; }
+
+h1 { font-family: 'Montserrat', Arial, sans-serif; font-size: 112px; font-weight: 800; line-height: 1.02; margin: 0; color: #F0EEE9; }
+h2 { font-family: 'Montserrat', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; margin: 0 0 48px; max-width: 1560px; color: #1C2335; }
+.dark h2 { color: #F0EEE9; }
+.accent h2 { color: #1C2335; }
+h3 { font-family: 'Montserrat', Arial, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.3; margin: 0; color: #1C2335; }
+.dark h3 { color: #F0EEE9; }
+
+p { font-size: 28px; line-height: 1.45; margin: 0; color: #4A5268; }
+.dark p { color: #C9CEDB; }
+.accent p { color: #1C2335; }
+ul { margin: 0; padding-left: 36px; font-size: 28px; line-height: 1.45; color: #4A5268; }
+.dark ul { color: #C9CEDB; }
+li { margin-bottom: 10px; }
+
+.lede { font-size: 40px; line-height: 1.35; color: #1C2335; max-width: 1400px; }
+.dark .lede { color: #F0EEE9; }
+.accent .lede { color: #1C2335; }
+
+.cards { display: flex; gap: 32px; align-items: stretch; }
+.card { flex: 1; background: #FAF8F4; border-top: 6px solid #435070; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; animation: rise 0.6s ease-out both; }
+.dark .card { background: #273049; border-top-color: #E8C547; }
+.cards .card:nth-child(2) { animation-delay: 0.1s; }
+.cards .card:nth-child(3) { animation-delay: 0.2s; }
+.cards .card:nth-child(4) { animation-delay: 0.3s; }
+.card .small { font-size: 24px; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.num { font-family: 'Montserrat', Arial, sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: #435070; }
+.dark .num { color: #E8C547; }
+
+.ex { margin-top: auto; background: #E3DFD6; border-left: 8px solid #E8C547; padding: 22px 36px; display: flex; flex-direction: column; gap: 6px; animation: rise 0.6s ease-out 0.4s both; }
+.dark .ex { background: #273049; }
+.ex .tag { font-family: 'Montserrat', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6E5585; }
+.dark .ex .tag { color: #E8C547; }
+.ex .body { font-size: 28px; color: #1C2335; }
+.dark .ex .body { color: #F0EEE9; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; font-size: 24px; color: #5A6175; }
+.dark .foot { color: #9AA3B8; }
+.accent .foot { color: #1C2335; }
+
+.cmp { width: 100%; border-collapse: collapse; }
+.cmp th { font-family: 'Montserrat', Arial, sans-serif; font-size: 28px; font-weight: 700; text-align: left; padding: 14px 24px; border-bottom: 3px solid #1C2335; color: #1C2335; }
+.cmp td { font-size: 28px; line-height: 1.4; padding: 14px 24px; border-bottom: 1px solid #C9C4B8; color: #4A5268; vertical-align: top; }
+.cmp td.k { font-weight: 700; color: #1C2335; width: 240px; }
+.dark .cmp th { color: #F0EEE9; border-bottom-color: #E8C547; }
+.dark .cmp td { color: #C9CEDB; border-bottom-color: #3A4560; }
+.dark .cmp td.k { color: #F0EEE9; }
+
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bar-row { display: flex; align-items: center; gap: 24px; }
+.bar-row .bar-label { width: 300px; font-size: 24px; font-weight: 700; color: #1C2335; }
+.bar { height: 34px; background: #435070; transform-origin: left center; animation: grow 0.8s ease-out both; }
+.bar.neg { background: #B84A4A; }
+.bar-row .bar-val { font-size: 24px; color: #4A5268; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+.flow { display: flex; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: #FAF8F4; padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid #435070; animation: rise 0.6s ease-out both; }
+.dark .step { background: #273049; border-top-color: #E8C547; }
+.flow .step:nth-child(3) { animation-delay: 0.1s; }
+.flow .step:nth-child(5) { animation-delay: 0.2s; }
+.flow .step:nth-child(7) { animation-delay: 0.3s; }
+.step .small { font-size: 24px; }
+
+.two { display: flex; gap: 48px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.col-head { font-family: 'Montserrat', Arial, sans-serif; font-size: 40px; font-weight: 800; color: #435070; padding-bottom: 12px; border-bottom: 3px solid #435070; }
+.col-head.con { color: #B84A4A; border-bottom-color: #B84A4A; }
+.dark .col-head { color: #E8C547; border-bottom-color: #E8C547; }
+
+.rules { display: flex; flex-direction: column; }
+.rule { display: flex; align-items: baseline; gap: 32px; padding: 18px 0; border-top: 1px solid #3A4560; animation: rise 0.5s ease-out both; }
+.rule .n { font-family: 'Montserrat', Arial, sans-serif; font-size: 40px; font-weight: 800; color: #E8C547; width: 64px; }
+.rule .t { font-size: 28px; font-weight: 600; color: #F0EEE9; flex: 1; }
+.rule .c { font-size: 24px; color: #9AA3B8; }
+.rules .rule:nth-child(2) { animation-delay: 0.08s; }
+.rules .rule:nth-child(3) { animation-delay: 0.16s; }
+.rules .rule:nth-child(4) { animation-delay: 0.24s; }
+.rules .rule:nth-child(5) { animation-delay: 0.32s; }
+
+.byline { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.byline .who { font-size: 28px; font-weight: 700; color: #F0EEE9; }
+.byline .role { font-size: 24px; color: #C9CEDB; }
+
+.risk { border-top-color: #FF6B6B; }
+.dark .card.risk { border-top-color: #FF6B6B; }
+.hz { font-family: 'Montserrat', Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6E5585; }
+
+
+html, body { margin: 0; height: 100%; background: #0E1320; overflow: hidden; }
+body { font-family: 'Open Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; width: 1920px; height: 1080px; flex: none; transform-origin: center center; box-shadow: 0 30px 80px rgba(0,0,0,0.45); overflow: hidden; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; display: none; }
+#stage > section.active { display: flex; animation: slideIn 0.45s ease-out both; }
+@keyframes slideIn { from { opacity: 0; } }
+#stage aside { display: none; }
+x-shape { display: block; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 32%, 58% 32%, 58% 0, 100% 50%, 58% 100%, 58% 68%, 0 68%); }
+
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(240,238,233,0.12); z-index: 5; }
+#bar > div { height: 100%; width: 0; background: #E8C547; transition: width 0.35s ease; }
+#controls { position: fixed; right: 20px; bottom: 18px; display: flex; gap: 8px; align-items: center; z-index: 6; opacity: 0; transition: opacity 0.25s; font: 600 14px/1 'Open Sans', Arial, sans-serif; }
+#controls:hover, #controls:focus-within, body.show-ui #controls { opacity: 1; }
+#controls button, #controls a { appearance: none; border: 1px solid rgba(240,238,233,0.3); background: rgba(28,35,53,0.9); color: #F0EEE9; border-radius: 6px; height: 34px; min-width: 34px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; font: inherit; }
+#controls button:hover, #controls a:hover { border-color: #E8C547; color: #E8C547; }
+#count { color: #C9CEDB; padding: 0 6px; min-width: 64px; text-align: center; }
+#notes { position: fixed; left: 20px; right: 20px; bottom: 64px; max-height: 32vh; overflow: auto; background: rgba(28,35,53,0.96); color: #F0EEE9; border-left: 6px solid #E8C547; padding: 18px 24px; font: 400 17px/1.55 'Open Sans', Arial, sans-serif; z-index: 6; display: none; border-radius: 4px; }
+#notes .lbl { font: 700 12px/1 'Montserrat', Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #E8C547; margin-bottom: 8px; }
+body.notes-on #notes { display: block; }
+#help { position: fixed; left: 20px; bottom: 18px; color: #9AA3B8; font: 400 13px/1.4 'Open Sans', Arial, sans-serif; z-index: 6; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+body.show-ui #help { opacity: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  #stage *, #stage > section.active { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  #viewport { position: static; display: block; }
+  #stage { transform: none !important; width: 1920px; height: auto; box-shadow: none; overflow: visible; }
+  #stage > section { position: relative; display: flex !important; break-after: page; page-break-after: always; animation: none !important; }
+  #stage * { animation: none !important; }
+  #bar, #controls, #notes, #help { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section id="cover" class="dark cover-s" data-transition="fade">
+<svg aria-label="Two overlapping circles, AI and Web3, meeting in a shared zone of trust" viewBox="0 0 560 560" style="position:absolute; right:128px; top:250px; width:560px; height:560px">
+<circle cx="200" cy="280" r="180" fill="none" stroke="#8B6FA0" stroke-width="6"/>
+<circle cx="360" cy="280" r="180" fill="none" stroke="#E8C547" stroke-width="6"/>
+<text x="120" y="292" fill="#C9CEDB" font-family="Montserrat, Arial, sans-serif" font-size="36" font-weight="700">AI</text>
+<text x="392" y="292" fill="#C9CEDB" font-family="Montserrat, Arial, sans-serif" font-size="36" font-weight="700">Web3</text>
+<text x="262" y="294" fill="#E8C547" font-family="Montserrat, Arial, sans-serif" font-size="40" font-weight="800">×</text>
+</svg>
+<p class="eyebrow">EMBA guest lecture · École des Ponts Business School</p>
+<h1 style="width:1050px">The AI × Blockchain Convergence</h1>
+<p class="lede" style="width:1000px; margin-top:40px">Why abundant intelligence needs scarce, verifiable trust — and how founders are building on both</p>
+<div class="byline">
+<p class="who">Dr. Zishan A. Mohammad</p>
+<p class="role">Consultant · Author, Entrepreneurship in the Age of AI and Web3 · Sr Fellow, ReTech Centre, ENPC</p>
+</div>
+<aside>Welcome. Frame the session: 20 slides, four parts — why, what, how, future. Every argument is anchored in a case or data point from the book, Entrepreneurship in the Age of AI and Web3. Ask the room: who has used an AI assistant this week? Who has held a crypto asset or stablecoin? The gap between those two show of hands is today’s topic.</aside>
+</section>
+<section id="roadmap">
+<p class="eyebrow">Roadmap</p>
+<h2>One thesis, four questions</h2>
+<p class="lede" style="margin-bottom:56px">AI makes intelligence abundant. Blockchain makes trust programmable and scarce. Each technology fills the gap the other leaves open.</p>
+<div class="cards">
+<div class="card"><p class="num">I</p><h3>Why now?</h3><p class="small">Each technology’s weakness is the other’s strength.</p></div>
+<div class="card"><p class="num">II</p><h3>What is converging?</h3><p class="small">A two-way map, a four-layer stack, three emerging markets.</p></div>
+<div class="card"><p class="num">III</p><h3>How do you build it?</h3><p class="small">The TBMC, on-chain evidence and five design rules.</p></div>
+<div class="card"><p class="num">IV</p><h3>Where is it heading?</h3><p class="small">Three horizons, the risks, and what it means for your sector.</p></div>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>02 / 20</span></div>
+<aside>State the thesis plainly and come back to it at the end of each part. The four parts map to the book: Why draws on Chapters 1–2, What on Chapters 1, 2 and 8, How on Chapters 3–5, Future on Chapter 8.</aside>
+</section>
+<section id="why-two-forces">
+<p class="eyebrow">Part I · Why</p>
+<h2>Two forces pulling in opposite directions</h2>
+<table class="cmp">
+<tr><th></th><th>Artificial intelligence</th><th>Blockchain</th></tr>
+<tr><td class="k">Produces</td><td>Abundant output: text, code, images, decisions</td><td>Scarce, verifiable state: who owns what, who did what</td></tr>
+<tr><td class="k">Tends toward</td><td>Centralisation in a few owners of compute and data</td><td>Decentralisation across thousands of validators</td></tr>
+<tr><td class="k">Weak spot</td><td>Opacity: hard to verify origin and behaviour</td><td>Friction: hard to use, slow and costly to change</td></tr>
+</table>
+<div class="ex">
+<p class="tag">From the book · Chapter 1</p>
+<p class="body">The frontier-models section shows capability concentrating as it grows: the most capable systems, such as Claude Mythos, were first released only to a small circle of vetted organisations.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>03 / 20</span></div>
+<aside>The core argument of Part I. Read the table row by row. The point is not that the two technologies are similar; it is that they are complementary. AI’s weak spot is trust; blockchain’s weak spot is usability. Ask: which of these weak spots costs your organisation more today?</aside>
+</section>
+<section id="why-trust-gap" class="dark">
+<p class="eyebrow">Part I · Why</p>
+<h2>AI has a trust problem that ledgers can address</h2>
+<div class="cards">
+<div class="card"><h3>Provenance</h3><p>Who generated this content, with which model, trained on whose data?</p><p class="small">→ On-chain attestations and content credentials</p></div>
+<div class="card"><h3>Verification</h3><p>Did the model actually run as claimed, on the inputs claimed?</p><p class="small">→ Zero-knowledge proofs of inference</p></div>
+<div class="card"><h3>Concentration</h3><p>Who controls the compute, the access and the rules?</p><p class="small">→ Open networks with token-governed access</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 1, Lebanon</p>
+<p class="body">When Lebanese banks froze deposits, savers learned that trust held by one intermediary can vanish overnight; self-custodied stablecoins became a lifeline. Trust delegated to a single AI provider carries the same single point of failure.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>04 / 20</span></div>
+<aside>Use the Lebanon case from Chapter 1 as the emotional anchor: the 2019 banking crisis made trust in intermediaries concrete for millions of people. Then transpose it: today we trust a few AI providers with our documents, code and decisions. Blockchain does not make AI trustworthy by itself; it makes claims about AI checkable.</aside>
+</section>
+<section id="why-usability-gap">
+<p class="eyebrow">Part I · Why</p>
+<h2>Blockchain has a usability problem that AI can address</h2>
+<div class="cards">
+<div class="card"><h3>Interfaces</h3><p>Seed phrases and hex addresses keep mainstream users out.</p><p class="small">→ Natural-language wallets: “pay my supplier 2,000 euros”</p></div>
+<div class="card"><h3>Code safety</h3><p>Smart contracts are immutable; one bug can drain a protocol.</p><p class="small">→ AI-assisted contract generation and auditing</p></div>
+<div class="card"><h3>Market fairness</h3><p>Bots reorder transactions to extract value from ordinary users.</p><p class="small">→ AI monitoring of manipulation and MEV</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 2, MEV</p>
+<p class="body">Chapter 2’s MEV discussion shows the double edge: the same automation that can protect users is already used by searchers to capture value from them. AI raises both the defence and the attack.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>05 / 20</span></div>
+<aside>Mirror of the previous slide. Chapter 2 makes the Web2 UX argument: users will not adopt what they cannot use. AI is the missing interface layer. Use the MEV ethics discussion to warn against naïve optimism: AI agents will also be the most efficient extractors of value on public chains.</aside>
+</section>
+<section id="why-economics" class="accent">
+<p class="eyebrow">Part I · Why — the economic argument</p>
+<h2 style="font-size:112px; line-height:1.02; max-width:1600px">Machines need money that machines can use.</h2>
+<div class="cards" style="margin-top:8px">
+<div class="card" style="background:#F3DD84; border-top-color:#1C2335"><h3>No bank account</h3><p style="color:#1C2335">An AI agent cannot pass KYC. It can hold a wallet.</p></div>
+<div class="card" style="background:#F3DD84; border-top-color:#1C2335"><h3>Micro-tasks</h3><p style="color:#1C2335">As inference costs fall, tasks shrink to cents; card rails cannot settle them.</p></div>
+<div class="card" style="background:#F3DD84; border-top-color:#1C2335"><h3>Always on</h3><p style="color:#1C2335">Stablecoins settle 24/7, globally, under programmable rules.</p></div>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>06 / 20 · Book link: Chapter 4, stablecoin business models</span></div>
+<aside>This is the statement slide that closes Part I. The strongest commercial reason for convergence is not ideology, it is payments. Link to Chapter 4: Tether and Circle are mapped on the TBMC as two different answers to who captures the float. Both are candidates to become the default settlement rail for software agents. Transition: so what exactly is converging?</aside>
+</section>
+<section id="what-map" class="dark">
+<p class="eyebrow">Part II · What</p>
+<h2>The convergence runs in both directions</h2>
+<div class="two">
+<div class="col">
+<p class="col-head">Blockchain for AI</p>
+<ul>
+<li>Data provenance and licensing markets</li>
+<li>Decentralised compute networks (DePIN)</li>
+<li>Verifiable inference with ZK proofs</li>
+<li>Payment rails for autonomous agents</li>
+</ul>
+</div>
+<div class="col">
+<p class="col-head">AI for blockchain</p>
+<ul>
+<li>Natural-language wallets and interfaces</li>
+<li>Smart-contract generation and audit</li>
+<li>AI delegates in DAO governance</li>
+<li>Fraud, risk and compliance monitoring</li>
+</ul>
+</div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 1, fraud</p>
+<p class="body">Chapter 1 compares fraud in traditional banking with fraud on-chain: on a public ledger every illicit flow leaves a permanent trace — exactly the kind of pattern AI is good at following.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>07 / 20</span></div>
+<aside>The map for Part II. Left column: what blockchain gives AI. Right column: what AI gives blockchain. Every venture in this space sits in at least one of these eight cells. Exercise: ask each table to place one company they know in a cell.</aside>
+</section>
+<section id="what-stack">
+<p class="eyebrow">Part II · What</p>
+<h2>A four-layer stack for AI × Web3</h2>
+<table class="cmp">
+<tr><th>Layer</th><th>What AI needs</th><th>Web3 primitive that supplies it</th></tr>
+<tr><td class="k">Agents and apps</td><td>Identity, payment, enforceable agreements</td><td>Wallets, stablecoins, smart contracts</td></tr>
+<tr><td class="k">Models</td><td>Proof of which model ran, and how</td><td>On-chain registries, verifiable inference</td></tr>
+<tr><td class="k">Compute</td><td>GPUs beyond the hyperscalers</td><td>DePIN networks rewarded in tokens</td></tr>
+<tr><td class="k">Data</td><td>Licensed, traceable training data</td><td>Provenance records, tokenised data markets</td></tr>
+</table>
+<div class="ex">
+<p class="tag">From the book · Chapter 2, architecture</p>
+<p class="body">Chapter 2 dissects Ethereum’s five layers and Solana’s seven. The same layered thinking tells a founder what must live on-chain and what should stay off it.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>08 / 20</span></div>
+<aside>Read bottom-up: data, compute, models, agents. Each layer has a different business model and different incumbents. Point back to the Ethereum and Solana layer illustrations in Chapter 2. Rule of thumb for students: put on-chain only what needs to be shared, verified or settled.</aside>
+</section>
+<section id="what-depin" class="dark">
+<p class="eyebrow">Part II · What — market 1</p>
+<h2>DePIN: crowdsourcing the compute AI runs on</h2>
+<div class="flow">
+<div class="step"><h3>Supply</h3><p class="small">Owners of idle GPUs and data centres connect hardware to a network</p></div>
+<x-shape kind="arrow-right" style="background:#E8C547; width:40px; height:32px; align-self:center; flex:none"></x-shape>
+<div class="step"><h3>Verify</h3><p class="small">The protocol checks that work was actually performed</p></div>
+<x-shape kind="arrow-right" style="background:#E8C547; width:40px; height:32px; align-self:center; flex:none"></x-shape>
+<div class="step"><h3>Reward</h3><p class="small">Tokens pay suppliers before demand is large enough to</p></div>
+<x-shape kind="arrow-right" style="background:#E8C547; width:40px; height:32px; align-self:center; flex:none"></x-shape>
+<div class="step"><h3>Consume</h3><p class="small">AI builders rent compute, often below hyperscaler prices</p></div>
+</div>
+<p style="margin-top:32px">Examples to research: Akash, Render, io.net</p>
+<div class="ex">
+<p class="tag">From the book · Chapter 1, DePIN</p>
+<p class="body">Chapter 1 uses DePIN as its showcase of Web3 creating physical-world value: tokens solve the cold-start problem by rewarding supply before customers arrive.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>09 / 20</span></div>
+<aside>First of three markets. DePIN is the clearest case of blockchain serving AI: GPU scarcity is a real constraint, and tokens are a financing tool for distributed infrastructure. For an École des Ponts audience, frame it as infrastructure finance: who funds the asset, who operates it, who captures the yield. Caveat: the token subsidy must eventually be replaced by real demand.</aside>
+</section>
+<section id="what-agent-economy">
+<p class="eyebrow">Part II · What — market 2</p>
+<h2>The agentic economy: when software becomes the customer</h2>
+<div class="cards">
+<div class="card"><p class="num">1</p><h3>Receives a goal</h3><p class="small">“Find, book and pay for the cheapest compliant freight option.”</p></div>
+<div class="card"><p class="num">2</p><h3>Buys services</h3><p class="small">Pays APIs, data and compute per call, in stablecoins.</p></div>
+<div class="card"><p class="num">3</p><h3>Hires other agents</h3><p class="small">Delegates sub-tasks and pays them on completion.</p></div>
+<div class="card"><p class="num">4</p><h3>Settles and logs</h3><p class="small">Every payment and decision is auditable on-chain.</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 8, agent frameworks</p>
+<p class="body">Chapter 8 surveys the frameworks that give agents wallets and on-chain identity — for the first time, non-human actors can transact as economic counterparties.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>10 / 20</span></div>
+<aside>Second market. Walk through the four steps with a concrete example from logistics or procurement. The managerial question: if your next customer is an agent, what does your pricing page, your API and your contract look like? Who is liable when an agent pays the wrong party?</aside>
+</section>
+<section id="what-tokens" class="dark">
+<p class="eyebrow">Part II · What — market 3</p>
+<h2>Tokens are the incentive layer that holds it together</h2>
+<div class="cards">
+<div class="card"><h3>Coordinate</h3><p>Reward the people who contribute data, compute, models and verification.</p></div>
+<div class="card"><h3>Govern</h3><p>Decide who sets the network’s rules, fees and upgrades.</p></div>
+<div class="card"><h3>Capture value</h3><p>Route fees, burns and staking yield back to the network.</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 3, TBMC</p>
+<p class="body">The Token Business Model Canvas asks founders to justify every token function before launch. Many AI-themed tokens struggle with its simplest test: could this be a database and a stablecoin instead?</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>11 / 20</span></div>
+<aside>Third market, and the bridge to Part III. Tokens are a coordination technology, not a fundraising trick. Introduce the TBMC as the tool we will use next. Provocation: half the AI tokens launched in the last cycle would not survive the TBMC’s first question.</aside>
+</section>
+<section id="how-tbmc">
+<p class="eyebrow">Part III · How</p>
+<h2>Four design questions from the TBMC</h2>
+<div class="cards" style="flex-wrap:wrap">
+<div class="card" style="flex:1 1 700px"><h3>1 · Utility</h3><p>What does the token let users do that they could not do without it?</p></div>
+<div class="card" style="flex:1 1 700px"><h3>2 · Supply</h3><p>How are tokens issued, vested and unlocked — and who holds them?</p></div>
+<div class="card" style="flex:1 1 700px"><h3>3 · Demand</h3><p>Which real usage creates demand: fees, staking, collateral?</p></div>
+<div class="card" style="flex:1 1 700px"><h3>4 · Governance</h3><p>Who decides, and how concentrated is voting power?</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Token Economy Simulator</p>
+<p class="body">Stress-test your answers before writing a white paper: model supply, vesting, inflation, burns and staking at token-economy-simulator.streamlit.app.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>12 / 20</span></div>
+<aside>The TBMC is the book’s signature framework (Chapter 3). These four questions are a classroom entry point to the full canvas. Suggested exercise: groups pick one AI × Web3 idea and answer the four questions in 10 minutes, then run the supply scenario in the Token Economy Simulator.</aside>
+</section>
+<section id="how-evidence">
+<p class="eyebrow">Part III · How — the evidence</p>
+<h2>Usage drives token value more than scarcity</h2>
+<p style="margin:-24px 0 28px">Long-run elasticity of ETH value to five tokenomic drivers, Aug 2021 – Sep 2025 (104 bi-weekly observations)</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">TVL (usage)</p><div class="bar" style="width:800px"></div><p class="bar-val">+0.80</p></div>
+<div class="bar-row"><p class="bar-label">Gas fees</p><div class="bar" style="width:200px; animation-delay:0.1s"></div><p class="bar-val">+0.20</p></div>
+<div class="bar-row"><p class="bar-label">Tokens burned</p><div class="bar" style="width:150px; animation-delay:0.2s"></div><p class="bar-val">+0.15</p></div>
+<div class="bar-row"><p class="bar-label">Token unlocks</p><div class="bar neg" style="width:220px; animation-delay:0.3s"></div><p class="bar-val">−0.22 · lowers value</p></div>
+<div class="bar-row"><p class="bar-label">Voting-power Gini</p><p class="bar-val">no significant effect</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the research · Chapter 3</p>
+<p class="body">Mohammad, Harkiolakis &amp; Sarbazvatan (2026), Frontiers in Blockchain. Deviations from the long-run path correct with a half-life of about 10.6 weeks.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>13 / 20</span></div>
+<aside>Our own published evidence, the empirical backbone of Chapter 3. Method: cointegration and an error-correction model on 52 months of Ethereum data. Reading: a 1% rise in TVL is associated with roughly 0.8% higher token value in the long run; unlocks push value down; fees and burns help, but less. Governance concentration showed no significant link. Lesson for AI-token founders: build usage first, and treat your unlock schedule as a pricing event. Caveat: one network, one period — elasticities, not causal laws.</aside>
+</section>
+<section id="how-restaking" class="dark">
+<p class="eyebrow">Part III · How — security</p>
+<h2>Restaking: renting Ethereum’s trust</h2>
+<div class="flow">
+<div class="step"><h3>Restake</h3><p class="small">Validators commit already-staked ETH a second time</p></div>
+<x-shape kind="arrow-right" style="background:#E8C547; width:40px; height:32px; align-self:center; flex:none"></x-shape>
+<div class="step"><h3>Secure</h3><p class="small">That stake backs new services (AVSs), such as verifiable-inference or oracle networks</p></div>
+<x-shape kind="arrow-right" style="background:#E8C547; width:40px; height:32px; align-self:center; flex:none"></x-shape>
+<div class="step"><h3>Enforce</h3><p class="small">Proven misbehaviour is punished by slashing the stake</p></div>
+</div>
+<div class="cards" style="margin-top:28px">
+<div class="card"><h3>Upside</h3><p class="small">A new AI network borrows security instead of bootstrapping its own token.</p></div>
+<div class="card risk"><h3>Risk: cascading slashing</h3><p class="small">One validator fault can propagate across every service it secures.</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 3, restaking</p>
+<p class="body">EigenLayer’s roughly $11B in TVL is the market’s vote that shared security has value — and a reminder that shared risk scales with it.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>14 / 20</span></div>
+<aside>Restaking subsection of Chapter 3. Why it matters for AI: a verifiable-inference service needs economic security, and restaking lets it rent that security from Ethereum. Use the analogy of reinsurance: efficient capital, correlated risk. Date-stamp the TVL figure when presenting.</aside>
+</section>
+<section id="how-governance">
+<p class="eyebrow">Part III · How — governance debate</p>
+<h2>Should a DAO let AI agents vote?</h2>
+<div class="two">
+<div class="col">
+<p class="col-head">For</p>
+<ul>
+<li>Delegates read every proposal; humans rarely do</li>
+<li>Tackles chronic voter apathy</li>
+<li>Votes consistently with stated values</li>
+</ul>
+</div>
+<div class="col">
+<p class="col-head con">Against</p>
+<ul>
+<li>Whoever trains the delegate can capture the vote</li>
+<li>Unclear accountability when it errs</li>
+<li>Agents may collude at machine speed</li>
+</ul>
+</div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 5 and the Ethereum study</p>
+<p class="body">Our data found no significant link between voting-power concentration and ETH value. So is governance about price, or about legitimacy?</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>15 / 20</span></div>
+<aside>Run this as a 10-minute debate, as suggested in Chapter 5’s discussion questions: half the room argues for, half against. Then reveal the Gini result from the Ethereum study: markets did not price governance concentration. Ask whether that makes governance irrelevant, or whether legitimacy matters for reasons a price series cannot capture.</aside>
+</section>
+<section id="how-playbook" class="dark">
+<p class="eyebrow">Part III · How — the playbook</p>
+<h2>Five design rules for convergence founders</h2>
+<div class="rules">
+<div class="rule"><p class="n">1</p><p class="t">Start from a trust problem, not from a token.</p><p class="c">Chapter 1</p></div>
+<div class="rule"><p class="n">2</p><p class="t">Compute off-chain, verify and settle on-chain.</p><p class="c">Chapter 2</p></div>
+<div class="rule"><p class="n">3</p><p class="t">Pay in stablecoins; use a token only where it coordinates.</p><p class="c">Chapters 3–4</p></div>
+<div class="rule"><p class="n">4</p><p class="t">Publish and pace your unlocks: the market prices them.</p><p class="c">Ethereum study</p></div>
+<div class="rule"><p class="n">5</p><p class="t">Design governance before you need it.</p><p class="c">Chapter 5</p></div>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>16 / 20</span></div>
+<aside>Summary of Part III in five rules, each traced to a chapter. Ask students to photograph this slide: it is the checklist they should apply to any AI × Web3 pitch they see. Transition: these rules hold today; where is the field heading?</aside>
+</section>
+<section id="future-horizons">
+<p class="eyebrow">Part IV · Future</p>
+<h2>Three horizons, held with humility</h2>
+<div class="cards">
+<div class="card"><p class="hz">Now – 2027</p><h3>Agents get wallets</h3><p class="small">Agent-to-agent payments on stablecoin rails; AI-assisted audits become standard practice.</p></div>
+<div class="card"><p class="hz">2028 – 2030</p><h3>AI becomes verifiable</h3><p class="small">ZK proofs and fully homomorphic encryption let models prove what they did without revealing the data.</p></div>
+<div class="card"><p class="hz">2030 and beyond</p><h3>Agent-run organisations</h3><p class="small">Humans set goals and guardrails; agents execute, transact and report on-chain.</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 8, privacy layer</p>
+<p class="body">Chapter 8 treats FHE and ZK as the privacy layer convergence still lacks: without it, enterprises will not put sensitive data near a public chain.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>17 / 20</span></div>
+<aside>Present the horizons as scenarios, not forecasts. The dates are deliberately hedged. The privacy layer is the gating factor for enterprise adoption, which is where most of this audience works. Ask: which horizon is your industry ready for?</aside>
+</section>
+<section id="future-risks" class="dark">
+<p class="eyebrow">Part IV · Future — the risks</p>
+<h2>What could slow the convergence</h2>
+<div class="cards">
+<div class="card risk"><h3>Regulation</h3><p class="small">The EU AI Act and MiCA govern the same product from two angles, with different rules.</p></div>
+<div class="card risk"><h3>Re-centralisation</h3><p class="small">A few labs and a few chains could capture what was meant to be open.</p></div>
+<div class="card risk"><h3>Security</h3><p class="small">AI can write exploits as fast as it writes audits.</p></div>
+<div class="card risk"><h3>Hype</h3><p class="small">Speculation can outrun utility, as the memecoin wave on Solana showed.</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Chapter 2, energy debate</p>
+<p class="body">Chapter 2’s proof-of-work energy debate models how to answer critics: with measured data such as the Cambridge index, not slogans.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>18 / 20</span></div>
+<aside>Balance the optimism of the horizons. For a Paris audience, the regulatory point is concrete: one AI-agent payment product may fall under both the AI Act and MiCA. Chapter 2 also discusses Solana’s growth criticism, memecoins and outages. The energy debate is the model for handling scepticism: use data.</aside>
+</section>
+<section id="future-sector">
+<p class="eyebrow">Part IV · Future — your sector</p>
+<h2>What it means for infrastructure and real estate</h2>
+<div class="cards">
+<div class="card"><h3>Tokenised real assets</h3><p class="small">Fractional ownership of buildings and infrastructure, with AI-driven valuation and monitoring.</p></div>
+<div class="card"><h3>Provenance on site</h3><p class="small">Materials, carbon data and inspections recorded once and verified by every party.</p></div>
+<div class="card"><h3>Agents in operations</h3><p class="small">Maintenance agents that detect, order, pay and log work, with a full audit trail.</p></div>
+</div>
+<div class="ex">
+<p class="tag">From the book · Bonus Section 1, mini-cases</p>
+<p class="body">The six in-class mini-cases are built for transfer: pick one and map its logic onto your own industry in 15 minutes.</p>
+</div>
+<div class="foot"><span>AI × Blockchain Convergence · EMBA, EPBS</span><span>19 / 20</span></div>
+<aside>Tailor to the École des Ponts cohort: construction, infrastructure, real estate and urban services. Connect to the ReTech Centre’s work. The three plays are illustrative; ask participants to add a fourth from their own company. Then run one of the Bonus Section 1 mini-cases as a short group exercise.</aside>
+</section>
+<section id="close" class="dark cover-s">
+<p class="eyebrow">For discussion</p>
+<h2>Three questions to take back to your organisation</h2>
+<div class="rules">
+<div class="rule"><p class="n">1</p><p class="t">Where is trust the bottleneck in your business — and could a shared ledger remove it?</p></div>
+<div class="rule"><p class="n">2</p><p class="t">If an AI agent became your customer tomorrow, how would it pay you?</p></div>
+<div class="rule"><p class="n">3</p><p class="t">Run your idea through the TBMC: does it need a token, or only a stablecoin?</p></div>
+</div>
+<div class="byline">
+<p class="who">Entrepreneurship in the Age of AI and Web3 · Dr. Zishan A. Mohammad</p>
+<p class="role">theaiandweb3book.com · Token Economy Simulator · chapter reading lists and infographics</p>
+</div>
+<aside>Close on the thesis: abundant intelligence needs scarce, verifiable trust. Open the floor with the three questions. Point students to the companion site for reading lists, infographics and the simulator.</aside>
+</section>
+</div></div>
+<div id="bar"><div></div></div>
+<div id="notes"><div class="lbl">Speaker notes</div><div id="notes-text"></div></div>
+<div id="help">← → or swipe to navigate · N notes · F full screen</div>
+<div id="controls">
+<a href="../../slidedecks.html#lecture-epbs" title="Back to slide decks">Slide decks</a>
+<button id="prev" aria-label="Previous slide">‹</button>
+<span id="count" aria-hidden="true"></span>
+<button id="next" aria-label="Next slide">›</button>
+<button id="nt" aria-label="Toggle speaker notes">Notes</button>
+<button id="fs" aria-label="Toggle full screen">Full screen</button>
+</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
+  var total = slides.length, cur = 0;
+  var count = document.getElementById('count'), bar = document.querySelector('#bar > div');
+  var notes = document.getElementById('notes-text'), live = document.getElementById('live');
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  function show(i, fromHash) {
+    i = Math.max(0, Math.min(total - 1, i));
+    slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    count.textContent = (cur + 1) + ' / ' + total;
+    bar.style.width = ((cur + 1) / total * 100) + '%';
+    var a = slides[cur].querySelector('aside');
+    notes.textContent = a ? a.textContent.trim() : 'No notes for this slide.';
+    var h = slides[cur].querySelector('h1, h2');
+    live.textContent = 'Slide ' + (cur + 1) + ' of ' + total + (h ? ': ' + h.textContent : '');
+    if (!fromHash) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function next() { show(cur + 1); }
+  function prev() { show(cur - 1); }
+  function fs() {
+    if (!document.fullscreenElement) { (document.documentElement.requestFullscreen || function(){}).call(document.documentElement); }
+    else { document.exitFullscreen(); }
+  }
+  function toggleNotes() { document.body.classList.toggle('notes-on'); }
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('next').onclick = next;
+  document.getElementById('fs').onclick = fs;
+  document.getElementById('nt').onclick = toggleNotes;
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { show(0); }
+    else if (k === 'End') { show(total - 1); }
+    else if (k === 'f' || k === 'F') { fs(); }
+    else if (k === 'n' || k === 'N') { toggleNotes(); }
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var r = stage.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.3) prev(); else next();
+  });
+  var t, tx = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; document.body.classList.add('show-ui'); clearTimeout(t); t = setTimeout(function () { document.body.classList.remove('show-ui'); }, 3000); }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+  });
+  document.addEventListener('mousemove', function () {
+    document.body.classList.add('show-ui'); clearTimeout(t);
+    t = setTimeout(function () { document.body.classList.remove('show-ui'); }, 2200);
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1, true); });
+  fit();
+  var start = parseInt(location.hash.slice(1), 10);
+  show(start ? start - 1 : 0, true);
+})();
+</script>
+</body>
+</html>
